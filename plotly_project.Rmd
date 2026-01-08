@@ -1,0 +1,46 @@
+---
+title: "Loblolly Pine Trees"
+author: "Dylan Beeber"
+date: "2026-01-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+library(plotly)
+library(paletteer)
+```
+
+### Growth of Loblolly Pine Trees over time
+
+This page was created on **January 8th 2026**
+
+Height (in feet) over time (years) for Loblolly pine trees is displayed in the plot below. These trees were grown from seed, and the legend on the right side of the plot display the seed identifier number.
+
+```{r, echo=FALSE}
+
+my_colors <- as.character(
+  paletteer_d("colorBlindness::paletteMartin", 14)
+)
+
+fig <- plot_ly(
+  Loblolly,
+  x = ~age,
+  y = ~height,
+  color =~Seed,
+  colors = my_colors,
+  type = "scatter",
+  mode = "lines+markers"
+)
+
+fig <- fig %>%
+  layout(
+    title = "Loblolly pine trees height over time",
+    xaxis = list(title = "Age (yr)"),
+    yaxis = list(title = "Height (ft)"),
+    legend = list(
+      title = list(text = "Seed")
+    )
+  )
+
+fig
+```
